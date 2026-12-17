@@ -1,0 +1,541 @@
+{
+  "activeMerchantId": "merch-kampala-kicks",
+  "merchants": [
+    {
+      "id": "merch-kampala-kicks",
+      "shopName": "Kampala Kicks & Apparel",
+      "handle": "kampalakicks",
+      "location": "Ham Shopping Grounds, Shop F24, Kampala",
+      "category": "Sneakers, Streetwear & Accessories",
+      "rating": 4.9,
+      "reviewCount": 148,
+      "tiktokHandle": "@kampalakicks.ug",
+      "whatsappNumber": "+256 772 489 120",
+      "avatarUrl": "/src/assets/images/shop_avatar_kampala_kicks_1797442196344.jpg",
+      "ownerFullName": "SSERWADDA BRIAN",
+      "nin": "CM94052108KL2G",
+      "momoRegisteredName": "SSERWADDA BRIAN",
+      "momoNumber": "+256 772 489 120",
+      "kycStatus": "verified",
+      "kycSubmittedAt": "2026-11-12T09:15:00Z",
+      "verifiedBadge": true
+    },
+    {
+      "id": "merch-nakasero-glow",
+      "shopName": "Nakasero Glow Skincare",
+      "handle": "nakaseroglow",
+      "location": "Nakasero Arcade, Level 2, Kampala",
+      "category": "Beauty & Organic Skincare",
+      "rating": 4.8,
+      "reviewCount": 64,
+      "tiktokHandle": "@nakaseroglow.ug",
+      "whatsappNumber": "+256 704 221 908",
+      "avatarUrl": "/src/assets/images/product_oud_perfume_1797442194296.jpg",
+      "ownerFullName": "NAMUKASA SHARON",
+      "nin": "CF96018402MP9K",
+      "momoRegisteredName": "NAMUKASA SHARON",
+      "momoNumber": "+256 704 221 908",
+      "kycStatus": "pending",
+      "kycSubmittedAt": "2026-12-15T14:20:00Z",
+      "verifiedBadge": false
+    },
+    {
+      "id": "merch-wandegeya-tech",
+      "shopName": "Wandegeya Tech Hub",
+      "handle": "wandegeyatech",
+      "location": "Wandegeya Market, Stall B12, Kampala",
+      "category": "Smart Gadgets & Audio",
+      "rating": 4.3,
+      "reviewCount": 29,
+      "tiktokHandle": "@wandegeyatech",
+      "whatsappNumber": "+256 781 905 332",
+      "avatarUrl": "/src/assets/images/product_smartwatch_amoled_1797442194567.jpg",
+      "ownerFullName": "OKOT DENIS",
+      "nin": "CM91088412GL4P",
+      "momoRegisteredName": "OKELLO PATRICK",
+      "momoNumber": "+256 781 905 332",
+      "kycStatus": "pending",
+      "kycSubmittedAt": "2026-12-16T06:45:00Z",
+      "verifiedBadge": false
+    },
+    {
+      "id": "merch-acacia-thrift",
+      "shopName": "Acacia Thrift & Vintage",
+      "handle": "acaciathrift",
+      "location": "Acacia Mall Kiosk 4, Kololo, Kampala",
+      "category": "Curated Vintage Apparel",
+      "rating": 4.7,
+      "reviewCount": 51,
+      "tiktokHandle": "@acaciathrift.kla",
+      "whatsappNumber": "+256 759 112 740",
+      "avatarUrl": "/src/assets/images/product_hoodie_olive_1797442195360.jpg",
+      "ownerFullName": "ATUHAIRE GRACE",
+      "nin": "CF98033105KB1D",
+      "momoRegisteredName": "ATUHAIRE GRACE",
+      "momoNumber": "+256 759 112 740",
+      "kycStatus": "pending",
+      "kycSubmittedAt": "2026-12-16T08:10:00Z",
+      "verifiedBadge": false
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-sneakers-01",
+      "merchantId": "merch-kampala-kicks",
+      "title": "Kampala Classic Low-Top Sneakers",
+      "category": "Footwear",
+      "priceUgx": 85000,
+      "variants": [
+        "EU 40",
+        "EU 41",
+        "EU 42",
+        "EU 43"
+      ],
+      "deliveryRule": "buyer_pays",
+      "imageUrl": "/src/assets/images/product_kampala_sneakers_1797442193974.jpg",
+      "inStock": true,
+      "createdAt": "2026-12-01T10:00:00Z",
+      "pinnedForTikTok": true,
+      "tiktokVideoTitle": "Fresh Drop Unboxing at Ham Grounds · White/Emerald Low-Tops",
+      "outOfStockVariants": [
+        "EU 43"
+      ]
+    },
+    {
+      "id": "prod-watch-02",
+      "merchantId": "merch-kampala-kicks",
+      "title": "Aura AMOLED Smart Watch Pro",
+      "category": "Wearables",
+      "priceUgx": 120000,
+      "variants": [
+        "Olive Sport",
+        "Matte Black",
+        "Titanium Silver"
+      ],
+      "deliveryRule": "free_over_100k",
+      "imageUrl": "/src/assets/images/product_smartwatch_amoled_1797442194567.jpg",
+      "inStock": true,
+      "createdAt": "2026-12-03T11:30:00Z",
+      "outOfStockVariants": [
+        "Titanium Silver"
+      ]
+    },
+    {
+      "id": "prod-perfume-03",
+      "merchantId": "merch-kampala-kicks",
+      "title": "Ambre Facette Oud Eau de Parfum",
+      "category": "Fragrance",
+      "priceUgx": 65000,
+      "variants": [
+        "50ml Classic",
+        "100ml Reserve"
+      ],
+      "deliveryRule": "buyer_pays",
+      "imageUrl": "/src/assets/images/product_oud_perfume_1797442194296.jpg",
+      "inStock": true,
+      "createdAt": "2026-12-05T15:00:00Z"
+    },
+    {
+      "id": "prod-bag-04",
+      "merchantId": "merch-kampala-kicks",
+      "title": "Kololo Urban Crossbody Sling",
+      "category": "Accessories",
+      "priceUgx": 55000,
+      "variants": [
+        "Black",
+        "Charcoal",
+        "Olive"
+      ],
+      "deliveryRule": "buyer_pays",
+      "imageUrl": "/src/assets/images/product_crossbody_bag_1797442195368.jpg",
+      "inStock": true,
+      "createdAt": "2026-12-08T09:45:00Z",
+      "outOfStockVariants": [
+        "Olive"
+      ]
+    },
+    {
+      "id": "prod-hoodie-05",
+      "merchantId": "merch-kampala-kicks",
+      "title": "KLA Heavyweight Organic Hoodie",
+      "category": "Apparel",
+      "priceUgx": 95000,
+      "variants": [
+        "Medium",
+        "Large",
+        "XL"
+      ],
+      "deliveryRule": "seller_absorbs",
+      "imageUrl": "/src/assets/images/product_hoodie_olive_1797442195360.jpg",
+      "inStock": true,
+      "createdAt": "2026-12-10T13:15:00Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "DL-8409",
+      "merchantId": "merch-kampala-kicks",
+      "buyerName": "Aron",
+      "buyerPhone": "+256 785 436 327",
+      "deliveryZoneId": "kampala_central",
+      "deliveryZoneLabel": "Kampala Central",
+      "deliveryLandmark": "Kissasi",
+      "items": [
+        {
+          "productId": "prod-perfume-03",
+          "title": "Ambre Facette Oud Eau de Parfum",
+          "variant": "50ml · Amber Reserve",
+          "priceUgx": 65000,
+          "quantity": 1,
+          "imageUrl": "/src/assets/images/product_oud_perfume_1797442194296.jpg"
+        }
+      ],
+      "subtotalUgx": 65000,
+      "baseDeliveryFeeUgx": 5000,
+      "buyerDeliveryFeeUgx": 5000,
+      "sellerAbsorbedDeliveryUgx": 0,
+      "platformFeeUgx": 2600,
+      "sellerNetUgx": 62400,
+      "paymentMode": "escrow_full",
+      "network": "MTN_MOMO",
+      "amountPaidUpfrontUgx": 70000,
+      "balanceDueOnDeliveryUgx": 0,
+      "deliveryOtp": "9219",
+      "otpFailedAttempts": 0,
+      "status": "escrow_paid",
+      "externalReference": "DL-EXT-1797444495877-5498",
+      "paymentVerificationStatus": "SUCCEEDED",
+      "payoutStatus": "held_in_escrow",
+      "momoTransactionRef": "MTN-UG-9375343",
+      "createdAt": "2026-12-16T18:08:30.099Z",
+      "deliveryCoords": {
+        "lat": 0.3136,
+        "lng": 32.5811,
+        "label": "Kampala Central / Ham Grounds"
+      },
+      "deliveryStage": "picked_up",
+      "riderName": "Mugabe Denis (SafeBoda)",
+      "riderPhone": "+256 776 302 918"
+    },
+    {
+      "id": "DL-8401",
+      "merchantId": "merch-kampala-kicks",
+      "buyerName": "Nambatya Prossy",
+      "buyerPhone": "+256 774 319 802",
+      "deliveryZoneId": "ntinda_kira_najjera",
+      "deliveryZoneLabel": "Ntinda / Kira / Najjera",
+      "deliveryLandmark": "Opposite Capital Shoppers Ntinda, Blue Gate",
+      "items": [
+        {
+          "productId": "prod-sneakers-01",
+          "title": "Kampala Classic Low-Top Sneakers",
+          "variant": "EU 42 · White/Emerald",
+          "priceUgx": 85000,
+          "quantity": 1,
+          "imageUrl": "/src/assets/images/product_kampala_sneakers_1797442193974.jpg"
+        }
+      ],
+      "subtotalUgx": 85000,
+      "baseDeliveryFeeUgx": 8000,
+      "buyerDeliveryFeeUgx": 8000,
+      "sellerAbsorbedDeliveryUgx": 0,
+      "platformFeeUgx": 3400,
+      "sellerNetUgx": 81600,
+      "paymentMode": "escrow_full",
+      "network": "MTN_MOMO",
+      "amountPaidUpfrontUgx": 93000,
+      "balanceDueOnDeliveryUgx": 0,
+      "deliveryOtp": "4829",
+      "status": "escrow_paid",
+      "momoTransactionRef": "MTN-UG-9941208",
+      "createdAt": "2026-12-16T07:40:00Z",
+      "otpFailedAttempts": 0,
+      "externalReference": "DL-EXT-LEGACY-1",
+      "paymentVerificationStatus": "SUCCEEDED",
+      "payoutStatus": "held_in_escrow",
+      "deliveryCoords": {
+        "lat": 0.3547,
+        "lng": 32.6132
+      },
+      "deliveryStage": "on_the_way",
+      "riderName": "Ssebugwawo Musa (SafeBoda)",
+      "riderPhone": "+256 779 441 020"
+    },
+    {
+      "id": "DL-8402",
+      "merchantId": "merch-kampala-kicks",
+      "buyerName": "Kato Emmanuel",
+      "buyerPhone": "+256 701 642 119",
+      "deliveryZoneId": "kampala_central",
+      "deliveryZoneLabel": "Kampala Central",
+      "deliveryLandmark": "Makerere University Main Gate, Security Post",
+      "items": [
+        {
+          "productId": "prod-watch-02",
+          "title": "Aura AMOLED Smart Watch Pro",
+          "variant": "44mm · Olive Sport Strap",
+          "priceUgx": 120000,
+          "quantity": 1,
+          "imageUrl": "/src/assets/images/product_smartwatch_amoled_1797442194567.jpg"
+        }
+      ],
+      "subtotalUgx": 120000,
+      "baseDeliveryFeeUgx": 5000,
+      "buyerDeliveryFeeUgx": 5000,
+      "sellerAbsorbedDeliveryUgx": 0,
+      "platformFeeUgx": 4800,
+      "sellerNetUgx": 115200,
+      "paymentMode": "hybrid_pod",
+      "network": "AIRTEL_MONEY",
+      "amountPaidUpfrontUgx": 5000,
+      "balanceDueOnDeliveryUgx": 115000,
+      "deliveryOtp": "7194",
+      "status": "pod_deposit_paid",
+      "momoTransactionRef": "AIR-UG-5510394",
+      "createdAt": "2026-12-16T08:15:00Z",
+      "otpFailedAttempts": 0,
+      "externalReference": "DL-EXT-LEGACY-2",
+      "paymentVerificationStatus": "SUCCEEDED",
+      "payoutStatus": "held_in_escrow",
+      "deliveryCoords": {
+        "lat": 0.3326,
+        "lng": 32.5686
+      },
+      "deliveryStage": "picked_up",
+      "riderName": "Kigozi Ronald (SafeBoda)",
+      "riderPhone": "+256 702 818 553"
+    },
+    {
+      "id": "DL-8403",
+      "merchantId": "merch-kampala-kicks",
+      "buyerName": "Achieng Faith",
+      "buyerPhone": "+256 782 905 441",
+      "deliveryZoneId": "entebbe_mukono",
+      "deliveryZoneLabel": "Entebbe / Mukono",
+      "deliveryLandmark": "Victoria Mall Entebbe, Main Parking Entrance",
+      "items": [
+        {
+          "productId": "prod-perfume-03",
+          "title": "Ambre Facette Oud Eau de Parfum",
+          "variant": "50ml · Amber Reserve",
+          "priceUgx": 65000,
+          "quantity": 1,
+          "imageUrl": "/src/assets/images/product_oud_perfume_1797442194296.jpg"
+        },
+        {
+          "productId": "prod-bag-04",
+          "title": "Kololo Urban Crossbody Sling",
+          "variant": "Matte Black · Ripstop",
+          "priceUgx": 55000,
+          "quantity": 1,
+          "imageUrl": "/src/assets/images/product_crossbody_bag_1797442195368.jpg"
+        }
+      ],
+      "subtotalUgx": 120000,
+      "baseDeliveryFeeUgx": 12000,
+      "buyerDeliveryFeeUgx": 12000,
+      "sellerAbsorbedDeliveryUgx": 0,
+      "platformFeeUgx": 4800,
+      "sellerNetUgx": 115200,
+      "paymentMode": "escrow_full",
+      "network": "MTN_MOMO",
+      "amountPaidUpfrontUgx": 132000,
+      "balanceDueOnDeliveryUgx": 0,
+      "deliveryOtp": "3056",
+      "status": "completed",
+      "momoTransactionRef": "MTN-UG-8820194",
+      "createdAt": "2026-12-15T12:20:00Z",
+      "completedAt": "2026-12-15T15:05:00Z",
+      "otpFailedAttempts": 0,
+      "externalReference": "DL-EXT-LEGACY-3",
+      "paymentVerificationStatus": "SUCCEEDED",
+      "payoutStatus": "disbursed",
+      "deliveryCoords": {
+        "lat": 0.0512,
+        "lng": 32.4637
+      },
+      "deliveryStage": "delivered",
+      "riderName": "Bbaale Isaac (Express)",
+      "riderPhone": "+256 784 119 208"
+    },
+    {
+      "id": "DL-8404",
+      "merchantId": "merch-kampala-kicks",
+      "buyerName": "Mugisha Trevor",
+      "buyerPhone": "+256 753 220 914",
+      "deliveryZoneId": "ntinda_kira_najjera",
+      "deliveryZoneLabel": "Ntinda / Kira / Najjera",
+      "deliveryLandmark": "Kira Town Council Junction, Shell Station",
+      "items": [
+        {
+          "productId": "prod-hoodie-05",
+          "title": "KLA Heavyweight Organic Hoodie",
+          "variant": "Large · Forest Emerald",
+          "priceUgx": 95000,
+          "quantity": 1,
+          "imageUrl": "/src/assets/images/product_hoodie_olive_1797442195360.jpg"
+        }
+      ],
+      "subtotalUgx": 95000,
+      "baseDeliveryFeeUgx": 8000,
+      "buyerDeliveryFeeUgx": 0,
+      "sellerAbsorbedDeliveryUgx": 8000,
+      "platformFeeUgx": 3800,
+      "sellerNetUgx": 83200,
+      "paymentMode": "hybrid_pod",
+      "network": "AIRTEL_MONEY",
+      "amountPaidUpfrontUgx": 5000,
+      "balanceDueOnDeliveryUgx": 90000,
+      "deliveryOtp": "1182",
+      "status": "failed_pod",
+      "momoTransactionRef": "AIR-UG-4402819",
+      "createdAt": "2026-12-14T16:10:00Z",
+      "otpFailedAttempts": 0,
+      "externalReference": "DL-EXT-LEGACY-4",
+      "paymentVerificationStatus": "SUCCEEDED",
+      "payoutStatus": "blocked_dispute",
+      "deliveryCoords": {
+        "lat": 0.3911,
+        "lng": 32.6395
+      },
+      "deliveryStage": "awaiting_dispatch"
+    }
+  ],
+  "buyerProfiles": [
+    {
+      "phone": "+256 785 436 327",
+      "name": "Aron",
+      "completedOrders": 0,
+      "failedPodCount": 0,
+      "totalSpentUgx": 0,
+      "trustTier": "trusted",
+      "lastOrderAt": "2026-12-16T18:08:30.099Z",
+      "note": "New DukaLink shopper"
+    },
+    {
+      "phone": "+256 774 319 802",
+      "name": "Nambatya Prossy",
+      "completedOrders": 6,
+      "failedPodCount": 0,
+      "totalSpentUgx": 540000,
+      "trustTier": "trusted",
+      "lastOrderAt": "2026-12-16T07:40:00Z",
+      "note": "Consistent MTN MoMo escrow payer in Ntinda."
+    },
+    {
+      "phone": "+256 701 642 119",
+      "name": "Kato Emmanuel",
+      "completedOrders": 3,
+      "failedPodCount": 0,
+      "totalSpentUgx": 315000,
+      "trustTier": "trusted",
+      "lastOrderAt": "2026-12-16T08:15:00Z",
+      "note": "Verified Makerere student pickup history."
+    },
+    {
+      "phone": "+256 782 905 441",
+      "name": "Achieng Faith",
+      "completedOrders": 4,
+      "failedPodCount": 0,
+      "totalSpentUgx": 410000,
+      "trustTier": "trusted",
+      "lastOrderAt": "2026-12-15T15:05:00Z"
+    },
+    {
+      "phone": "+256 753 220 914",
+      "name": "Mugisha Trevor",
+      "completedOrders": 1,
+      "failedPodCount": 2,
+      "totalSpentUgx": 65000,
+      "trustTier": "watchlist",
+      "lastOrderAt": "2026-12-14T16:10:00Z",
+      "note": "2 missed POD rider handoffs in Kira; requires upfront deposit."
+    },
+    {
+      "phone": "+256 706 883 410",
+      "name": "Ssempijja Ronald",
+      "completedOrders": 0,
+      "failedPodCount": 4,
+      "totalSpentUgx": 0,
+      "trustTier": "flagged",
+      "lastOrderAt": "2026-12-11T14:25:00Z",
+      "note": "Flagged across 3 Kampala shops for unreachable phone at gate."
+    }
+  ],
+  "fraudSignals": [
+    {
+      "id": "FRD-1001",
+      "merchantId": "merch-wandegeya-tech",
+      "signalType": "KYC_NAME_MISMATCH",
+      "severity": "high",
+      "summary": "Wandegeya Tech Hub submitted NIN CM91088412GL4P (OKOT DENIS) but MoMo number is registered to OKELLO PATRICK.",
+      "createdAt": "2026-12-16T06:46:00Z",
+      "resolved": false
+    },
+    {
+      "id": "FRD-1002",
+      "merchantId": "merch-kampala-kicks",
+      "orderId": "DL-8404",
+      "signalType": "POD_ABUSE",
+      "severity": "medium",
+      "summary": "Buyer +256 753 220 914 missed POD handoff in Kira (2nd failed delivery). Watchlist active.",
+      "createdAt": "2026-12-14T18:10:00Z",
+      "resolved": false
+    }
+  ],
+  "auditLog": [
+    {
+      "id": "AUD-1797444510099-838",
+      "timestamp": "2026-12-16T18:08:30.099Z",
+      "actorRole": "buyer",
+      "action": "ORDER_PAID_AND_ESCROW_LOCKED",
+      "orderId": "DL-8409",
+      "meta": {
+        "externalReference": "DL-EXT-1797444495877-5498",
+        "network": "MTN_MOMO",
+        "amountPaidUgx": 70000,
+        "gatewayMode": "sandbox"
+      }
+    },
+    {
+      "id": "AUD-1003",
+      "timestamp": "2026-12-16T08:15:10Z",
+      "actorRole": "system",
+      "action": "MOMO_COLLECTION_VERIFIED",
+      "orderId": "DL-8402",
+      "meta": {
+        "network": "AIRTEL_MONEY",
+        "amountUgx": 5000,
+        "currency": "UGX",
+        "externalReference": "DL-EXT-8402"
+      }
+    },
+    {
+      "id": "AUD-1002",
+      "timestamp": "2026-12-16T07:40:05Z",
+      "actorRole": "system",
+      "action": "MOMO_COLLECTION_VERIFIED",
+      "orderId": "DL-8401",
+      "meta": {
+        "network": "MTN_MOMO",
+        "amountUgx": 93000,
+        "currency": "UGX",
+        "externalReference": "DL-EXT-8401"
+      }
+    },
+    {
+      "id": "AUD-1001",
+      "timestamp": "2026-12-15T15:05:12Z",
+      "actorRole": "merchant",
+      "action": "OTP_ESCROW_RELEASED_AND_DISBURSED",
+      "orderId": "DL-8403",
+      "meta": {
+        "netAmountUgx": 115200,
+        "platformCutUgx": 4800,
+        "payoutRef": "DL-PAY-DL-8403-9120"
+      }
+    }
+  ],
+  "gatewayMode": "sandbox",
+  "adminUids": []
+}

@@ -1,0 +1,272 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Core Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'aronmilahela@gmail.com'
+      );
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'merchantId', 'suspended', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.role is string && data.role in ['customer', 'merchant', 'rider', 'admin']
+        && (!('merchantId' in data) || (data.merchantId is string && isValidId(data.merchantId)))
+        && (!('suspended' in data) || data.suspended is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'phone', 'defaultDistrict', 'defaultAddress', 'updatedAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && (!('phone' in data) || (data.phone is string && data.phone.size() >= 9 && data.phone.size() <= 32))
+        && (!('defaultDistrict' in data) || (data.defaultDistrict is string && data.defaultDistrict.size() >= 2 && data.defaultDistrict.size() <= 60))
+        && (!('defaultAddress' in data) || (data.defaultAddress is string && data.defaultAddress.size() >= 2 && data.defaultAddress.size() <= 200))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, uid) {
+      return data.keys().hasAll(['uid', 'email', 'grantedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'grantedBy', 'createdAt'])
+        && data.uid is string && data.uid == uid && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.grantedBy is string && data.grantedBy.size() >= 1 && data.grantedBy.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    function isValidShop(data, shopId) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'shopName', 'handle', 'location',
+          'category', 'tiktokHandle', 'kycStatus', 'verifiedBadge', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'shopName', 'handle', 'description', 'location',
+          'category', 'tiktokHandle', 'logoUrl', 'coverUrl', 'phone', 'whatsappNumber',
+          'deliveryFeeUgx', 'deliveryAreas', 'kycStatus', 'verifiedBadge', 'suspended',
+          'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == shopId && isValidId(data.id)
+        && data.ownerUid is string && isValidId(data.ownerUid)
+        && data.shopName is string && data.shopName.size() >= 2 && data.shopName.size() <= 80
+        && data.handle is string && data.handle.size() >= 2 && data.handle.size() <= 40 && data.handle.matches('^[a-z0-9_]+$')
+        && (!('description' in data) || (data.description is string && data.description.size() <= 500))
+        && data.location is string && data.location.size() >= 2 && data.location.size() <= 120
+        && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+        && data.tiktokHandle is string && data.tiktokHandle.size() >= 2 && data.tiktokHandle.size() <= 60
+        && (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 400))
+        && (!('coverUrl' in data) || (data.coverUrl is string && data.coverUrl.size() <= 400))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() >= 9 && data.phone.size() <= 24))
+        && (!('whatsappNumber' in data) || (data.whatsappNumber is string && data.whatsappNumber.size() >= 9 && data.whatsappNumber.size() <= 24))
+        && (!('deliveryFeeUgx' in data) || (data.deliveryFeeUgx is number && data.deliveryFeeUgx >= 0 && data.deliveryFeeUgx <= 500000))
+        && (!('deliveryAreas' in data) || (data.deliveryAreas is string && data.deliveryAreas.size() >= 2 && data.deliveryAreas.size() <= 240))
+        && data.kycStatus is string && data.kycStatus in ['pending', 'verified', 'rejected']
+        && data.verifiedBadge is bool
+        && (!('suspended' in data) || data.suspended is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidShopKyc(data, shopId) {
+      return data.keys().hasAll([
+          'shopId', 'ownerUid', 'ownerFullName', 'nin',
+          'momoRegisteredName', 'momoNumber', 'whatsappNumber', 'submittedAt'
+        ])
+        && data.keys().hasOnly([
+          'shopId', 'ownerUid', 'ownerFullName', 'nin',
+          'momoRegisteredName', 'momoNumber', 'whatsappNumber', 'submittedAt'
+        ])
+        && data.shopId is string && data.shopId == shopId && isValidId(data.shopId)
+        && data.ownerUid is string && isValidId(data.ownerUid)
+        && data.ownerFullName is string && data.ownerFullName.size() >= 2 && data.ownerFullName.size() <= 100
+        && data.nin is string && data.nin.size() >= 8 && data.nin.size() <= 20 && data.nin.matches('^[A-Z0-9]+$')
+        && data.momoRegisteredName is string && data.momoRegisteredName.size() >= 2 && data.momoRegisteredName.size() <= 100
+        && data.momoNumber is string && data.momoNumber.size() >= 9 && data.momoNumber.size() <= 20
+        && data.whatsappNumber is string && data.whatsappNumber.size() >= 9 && data.whatsappNumber.size() <= 20
+        && data.submittedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. User Role Profiles (No PII, Strict RBAC)
+    match /users/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin() || (isVerifiedUser() && existing().uid == request.auth.uid);
+
+      allow create: if isValidId(uid)
+        && isVerifiedUser()
+        && isValidUserProfile(incoming(), uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (!('suspended' in incoming()) || incoming().suspended == false)
+        && (
+          isAdmin() ||
+          (isOwner(uid) && incoming().role in ['customer', 'merchant', 'rider'])
+        );
+
+      allow update: if isValidId(uid)
+        && isVerifiedUser()
+        && isValidUserProfile(incoming(), uid)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(uid)
+            && incoming().role == existing().role
+            && (!('suspended' in existing()) || incoming().suspended == existing().suspended)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'merchantId', 'updatedAt'])
+          )
+        );
+
+      allow delete: if isValidId(uid) && isAdmin();
+
+      // Split Private PII Subcollection
+      match /private/{docId} {
+        allow get: if isValidId(uid) && docId == 'info' && (isOwner(uid) || isAdmin());
+        allow create: if isValidId(uid) && docId == 'info'
+          && (isOwner(uid) || isAdmin())
+          && isValidUserPrivateInfo(incoming(), uid)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(uid) && docId == 'info'
+          && (isOwner(uid) || isAdmin())
+          && isValidUserPrivateInfo(incoming(), uid)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'phone', 'defaultDistrict', 'defaultAddress', 'updatedAt']);
+        allow delete: if isValidId(uid) && isAdmin();
+      }
+    }
+
+    // 2. Admin Allowlist (Admin-only)
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && (isAdmin() || isOwner(uid));
+      allow list: if isAdmin();
+      allow create: if isValidId(uid)
+        && isAdmin()
+        && isValidAdminRecord(incoming(), uid)
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // 3. Shops (Public Storefront Metadata vs Owner/Admin Write Tiers)
+    match /shops/{shopId} {
+      allow get: if isValidId(shopId);
+      allow list: if isAdmin() || (isVerifiedUser() && existing().ownerUid == request.auth.uid);
+
+      allow create: if isValidId(shopId)
+        && isVerifiedUser()
+        && isValidShop(incoming(), shopId)
+        && incoming().ownerUid == request.auth.uid
+        && incoming().kycStatus == 'pending'
+        && incoming().verifiedBadge == false
+        && (!('suspended' in incoming()) || incoming().suspended == false)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(shopId)
+        && isVerifiedUser()
+        && isValidShop(incoming(), shopId)
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Admin can approve/reject KYC, toggle badge, or suspend
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly([
+            'shopName', 'handle', 'description', 'location', 'category', 'tiktokHandle',
+            'logoUrl', 'coverUrl', 'phone', 'whatsappNumber', 'deliveryFeeUgx', 'deliveryAreas',
+            'kycStatus', 'verifiedBadge', 'suspended', 'updatedAt'
+          ])) ||
+          // Tier 2: Shop owner can edit storefront details only (never kycStatus, verifiedBadge, or suspended)
+          (existing().ownerUid == request.auth.uid
+            && incoming().kycStatus == existing().kycStatus
+            && incoming().verifiedBadge == existing().verifiedBadge
+            && (!('suspended' in existing()) || incoming().suspended == existing().suspended)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'shopName', 'handle', 'description', 'location', 'category', 'tiktokHandle',
+              'logoUrl', 'coverUrl', 'phone', 'whatsappNumber', 'deliveryFeeUgx', 'deliveryAreas', 'updatedAt'
+            ]))
+        );
+
+      allow delete: if isValidId(shopId) && isAdmin();
+
+      // Master-Gated KYC PII Subcollection
+      match /kyc/{docId} {
+        allow get: if isValidId(shopId) && docId == 'profile'
+          && (
+            isAdmin() ||
+            (isVerifiedUser() && get(/databases/$(database)/documents/shops/$(shopId)).data.ownerUid == request.auth.uid)
+          );
+
+        allow create: if isValidId(shopId) && docId == 'profile'
+          && isVerifiedUser()
+          && isValidShopKyc(incoming(), shopId)
+          && incoming().ownerUid == request.auth.uid
+          && incoming().submittedAt == request.time
+          && exists(/databases/$(database)/documents/shops/$(shopId))
+          && get(/databases/$(database)/documents/shops/$(shopId)).data.ownerUid == request.auth.uid;
+
+        allow update: if isValidId(shopId) && docId == 'profile'
+          && isVerifiedUser()
+          && isValidShopKyc(incoming(), shopId)
+          && incoming().shopId == existing().shopId
+          && incoming().ownerUid == existing().ownerUid
+          && incoming().submittedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'ownerFullName', 'nin', 'momoRegisteredName', 'momoNumber', 'whatsappNumber', 'submittedAt'
+          ])
+          && (
+            isAdmin() ||
+            (get(/databases/$(database)/documents/shops/$(shopId)).data.ownerUid == request.auth.uid
+              && get(/databases/$(database)/documents/shops/$(shopId)).data.kycStatus != 'verified')
+          );
+
+        allow delete: if isValidId(shopId) && isAdmin();
+      }
+    }
+
+    // Connection test probe path (read-only ping)
+    match /test/connection {
+      allow get: if true;
+    }
+  }
+}

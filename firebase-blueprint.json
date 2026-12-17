@@ -1,0 +1,300 @@
+{
+  "entities": {
+    "UserRoleProfile": {
+      "title": "UserRoleProfile",
+      "description": "Authenticated customer, merchant, rider, or admin role identity profile (strictly isolated from PII).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "merchant", "rider", "admin"]
+        },
+        "merchantId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "suspended": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Split private PII document storing user email, phone number, and default delivery address.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 32
+        },
+        "defaultDistrict": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "defaultAddress": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin allowlist record managed only by verified admins.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "ShopRecord": {
+      "title": "ShopRecord",
+      "description": "Shop owner storefront metadata and admin-controlled verification and suspension state.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "shopName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "location": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "tiktokHandle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "logoUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "coverUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 24
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 24
+        },
+        "deliveryFeeUgx": {
+          "type": "number"
+        },
+        "deliveryAreas": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240
+        },
+        "kycStatus": {
+          "type": "string",
+          "enum": ["pending", "verified", "rejected"]
+        },
+        "verifiedBadge": {
+          "type": "boolean"
+        },
+        "suspended": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerUid",
+        "shopName",
+        "handle",
+        "location",
+        "category",
+        "tiktokHandle",
+        "kycStatus",
+        "verifiedBadge",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ShopKycPrivate": {
+      "title": "ShopKycPrivate",
+      "description": "Isolated merchant KYC PII (NIN and payout details) accessible only to the shop owner and admins.",
+      "type": "object",
+      "properties": {
+        "shopId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerFullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "nin": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "momoRegisteredName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "momoNumber": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 20
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 20
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "shopId",
+        "ownerUid",
+        "ownerFullName",
+        "nin",
+        "momoRegisteredName",
+        "momoNumber",
+        "whatsappNumber",
+        "submittedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserRoleProfile" },
+      "description": "Non-PII authenticated user role profiles for Customers, Shop Owners, Riders, and Admins."
+    },
+    "/users/{uid}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Split private PII document storing verified user email, phone number, and saved delivery address."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted Admin role allowlist."
+    },
+    "/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/ShopRecord" },
+      "description": "Shop Owner storefronts and Admin-governed verification and suspension state."
+    },
+    "/shops/{shopId}/kyc/profile": {
+      "schema": { "$ref": "#/entities/ShopKycPrivate" },
+      "description": "Isolated merchant KYC PII (NIN and payout contact details)."
+    }
+  }
+}

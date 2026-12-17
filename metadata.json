@@ -1,0 +1,6 @@
+{
+  "name": "DukaLink UG",
+  "description": "Ugandan Social Commerce platform with online storefronts, AI promotional video & copy tools, private buyer-seller order chat, and Cash on Delivery verified by 6-digit buyer codes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
